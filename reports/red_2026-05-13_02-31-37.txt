@@ -1,0 +1,43 @@
+================================================
+  REPORTE DE DIAGNÓSTICO DE RED — 2026-05-13_02-31-37
+================================================
+
+--- 1. INTERFACES DE RED ---
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    inet 127.0.0.1/8 scope host lo
+    inet 10.255.255.254/32 brd 10.255.255.254 scope global lo
+2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP group default qlen 1000
+    inet 172.31.80.32/20 brd 172.31.95.255 scope global eth0
+
+--- 2. TABLA DE RUTAS ---
+default via 172.31.80.1 dev eth0 proto kernel 
+172.31.80.0/20 dev eth0 proto kernel scope link src 172.31.80.32 
+
+--- 3. CONFIGURACIÓN DNS ---
+nameserver 10.255.255.254
+search home
+
+--- 4. CONECTIVIDAD (PING) ---
+  [OK]   google.com — alcanzable (latencia avg: 27.860ms)
+  [OK]   8.8.8.8 — alcanzable (latencia avg: 23.561ms)
+  [OK]   github.com — alcanzable (latencia avg: 57.902ms)
+
+--- 5. RESOLUCIÓN DNS ---
+  [FAIL] google.com — no se pudo resolver
+  [OK]   8.8.8.8 — es una IP, no requiere DNS
+  [FAIL] github.com — no se pudo resolver
+
+--- 6. SERVICIOS HTTP ---
+  [OK]   https://google.com → HTTP 301
+  [OK]   https://github.com → HTTP 200
+
+--- 7. PUERTOS LOCALES EN ESCUCHA ---
+LISTEN 0      4096    127.0.0.53%lo:53        0.0.0.0:*          
+LISTEN 0      1000   10.255.255.254:53        0.0.0.0:*          
+LISTEN 0      4096       127.0.0.54:53        0.0.0.0:*          
+
+------------------------------------------------
+RESUMEN: 6 OK  |  0
+0 WARN  |  2 FAIL
+Reporte guardado en: /home/damian/devops-TP04/reports/red_2026-05-13_02-31-37.txt
+------------------------------------------------
